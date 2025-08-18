@@ -278,11 +278,11 @@
 \begin{Highlighting}[]
 \CommentTok{\# Read all Excel files in the raw data folder}
 \CommentTok{\# Read 生徒数 (number of students) data}
-\NormalTok{df\_ns }\OtherTok{\textless{}{-}} \FunctionTok{read\_xlsx}\NormalTok{(}\StringTok{"../../事前課題/data/raw/生徒数/生徒数.xlsx"}\NormalTok{)}
+\NormalTok{df\_ns }\OtherTok{\textless{}{-}} \FunctionTok{read\_xlsx}\NormalTok{(}\StringTok{"../../../../事前課題/data/raw/生徒数/生徒数.xlsx"}\NormalTok{)}
 
 \CommentTok{\# Read 不登校生徒数 (school refusal) data as a list}
 \NormalTok{df\_sr\_list }\OtherTok{\textless{}{-}} 
-  \FunctionTok{list.files}\NormalTok{(}\StringTok{"../../事前課題/data/raw/不登校生徒数"}\NormalTok{,}
+  \FunctionTok{list.files}\NormalTok{(}\StringTok{"../../../../事前課題/data/raw/不登校生徒数"}\NormalTok{,}
              \AttributeTok{pattern =} \StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.xlsx$"}\NormalTok{,}
              \AttributeTok{full.names =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
   \FunctionTok{set\_names}\NormalTok{(}\SpecialCharTok{\textasciitilde{}} \FunctionTok{str\_remove}\NormalTok{(}\FunctionTok{basename}\NormalTok{(.), }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.xlsx$"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}  \CommentTok{\# assign names}
@@ -316,13 +316,13 @@
 \CommentTok{\# Save the data frames}
 \CommentTok{\# Save 生徒数 (number of students) data}
 \NormalTok{df\_ns }\SpecialCharTok{\%\textgreater{}\%}
-  \FunctionTok{saveRDS}\NormalTok{(}\AttributeTok{file =} \StringTok{"../../事前課題/data/original/df\_ns.rds"}\NormalTok{)}
+  \FunctionTok{saveRDS}\NormalTok{(}\AttributeTok{file =} \StringTok{"../../../../事前課題/data/original/df\_ns.rds"}\NormalTok{)}
 
 \CommentTok{\# Save 不登校生徒数 (school refusal) data}
 \NormalTok{df\_sr\_list }\SpecialCharTok{\%\textgreater{}\%}
   \FunctionTok{imap}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{ \{}
     \CommentTok{\# build filename using the list element name}
-\NormalTok{    file\_name }\OtherTok{\textless{}{-}} \FunctionTok{file.path}\NormalTok{(}\StringTok{"../../事前課題/data/original"}\NormalTok{, }\FunctionTok{paste0}\NormalTok{(.y, }\StringTok{".rds"}\NormalTok{))}
+\NormalTok{    file\_name }\OtherTok{\textless{}{-}} \FunctionTok{file.path}\NormalTok{(}\StringTok{"../../../../事前課題/data/original"}\NormalTok{, }\FunctionTok{paste0}\NormalTok{(.y, }\StringTok{".rds"}\NormalTok{))}
     \FunctionTok{saveRDS}\NormalTok{(.x, file\_name)}
 \NormalTok{  \})}
 \end{Highlighting}
@@ -366,9 +366,9 @@
 \begin{Shaded}
 \begin{Highlighting}[]
 \CommentTok{\# Load the saved RDS files}
-\NormalTok{df\_ns }\OtherTok{\textless{}{-}} \FunctionTok{readRDS}\NormalTok{(}\StringTok{"../../事前課題/data/original/df\_ns.rds"}\NormalTok{)}
+\NormalTok{df\_ns }\OtherTok{\textless{}{-}} \FunctionTok{readRDS}\NormalTok{(}\StringTok{"../../../../事前課題/data/original/df\_ns.rds"}\NormalTok{)}
 \NormalTok{df\_sr\_list }\OtherTok{\textless{}{-}} 
-  \FunctionTok{list.files}\NormalTok{(}\StringTok{"../../事前課題/data/original/"}\NormalTok{,}
+  \FunctionTok{list.files}\NormalTok{(}\StringTok{"../../../../事前課題/data/original/"}\NormalTok{,}
              \AttributeTok{pattern =} \StringTok{"\^{}df\_sr\_}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d\{4\}}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.rds$"}\NormalTok{,}
              \AttributeTok{full.names =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
   \FunctionTok{set\_names}\NormalTok{(}\SpecialCharTok{\textasciitilde{}} \FunctionTok{str\_remove}\NormalTok{(}\FunctionTok{basename}\NormalTok{(.), }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.rds$"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
@@ -415,7 +415,7 @@
 \begin{Highlighting}[]
 \CommentTok{\# Save the data frame}
 \NormalTok{df }\SpecialCharTok{\%\textgreater{}\%}
-  \FunctionTok{saveRDS}\NormalTok{(}\AttributeTok{file =} \StringTok{"../../事前課題/data/cleaned/df.rds"}\NormalTok{)}
+  \FunctionTok{saveRDS}\NormalTok{(}\AttributeTok{file =} \StringTok{"../../../../事前課題/data/cleaned/df.rds"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -452,7 +452,7 @@
 \begin{Shaded}
 \begin{Highlighting}[]
 \CommentTok{\# Load the cleaned data}
-\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{readRDS}\NormalTok{(}\StringTok{"../../事前課題/data/cleaned/df.rds"}\NormalTok{)}
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{readRDS}\NormalTok{(}\StringTok{"../../../../事前課題/data/cleaned/df.rds"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -632,7 +632,7 @@ might consider factors such as:
 \begin{Shaded}
 \begin{Highlighting}[]
 \CommentTok{\# Check the distributed data}
-\FunctionTok{readRDS}\NormalTok{(}\StringTok{"../../事前課題/data/raw/学級数/課題2\_完成版データ.rds"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+\FunctionTok{readRDS}\NormalTok{(}\StringTok{"../../../../事前課題/data/raw/学級数/課題2\_完成版データ.rds"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
   \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\DecValTok{10}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
   \FunctionTok{kbl}\NormalTok{(}\AttributeTok{caption =} \StringTok{"Sample data for cleaning"}\NormalTok{,}
       \AttributeTok{booktabs =} \ConstantTok{TRUE}\NormalTok{,}
@@ -669,7 +669,7 @@ prefecture & year & total\_class\_num\\
 \CommentTok{\# Read all Excel files in the raw data folder}
 \CommentTok{\# Read 学級数 (number of classrooms) data as a list}
 \NormalTok{df\_nc\_list }\OtherTok{\textless{}{-}} 
-  \FunctionTok{list.files}\NormalTok{(}\StringTok{"../../事前課題/data/raw/学級数"}\NormalTok{,}
+  \FunctionTok{list.files}\NormalTok{(}\StringTok{"../../../../事前課題/data/raw/学級数"}\NormalTok{,}
              \AttributeTok{pattern =} \StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.xlsx$"}\NormalTok{,}
              \AttributeTok{full.names =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
   \FunctionTok{set\_names}\NormalTok{(}\SpecialCharTok{\textasciitilde{}} \FunctionTok{str\_remove}\NormalTok{(}\FunctionTok{basename}\NormalTok{(.), }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.xlsx$"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}  \CommentTok{\# assign names}
@@ -692,7 +692,7 @@ prefecture & year & total\_class\_num\\
 \NormalTok{df\_nc\_list }\SpecialCharTok{\%\textgreater{}\%}
   \FunctionTok{imap}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{ \{}
     \CommentTok{\# build filename using the list element name}
-\NormalTok{    file\_name }\OtherTok{\textless{}{-}} \FunctionTok{file.path}\NormalTok{(}\StringTok{"../../事前課題/data/original"}\NormalTok{, }\FunctionTok{paste0}\NormalTok{(.y, }\StringTok{".rds"}\NormalTok{))}
+\NormalTok{    file\_name }\OtherTok{\textless{}{-}} \FunctionTok{file.path}\NormalTok{(}\StringTok{"../../../../事前課題/data/original"}\NormalTok{, }\FunctionTok{paste0}\NormalTok{(.y, }\StringTok{".rds"}\NormalTok{))}
     \FunctionTok{saveRDS}\NormalTok{(.x, file\_name)}
 \NormalTok{  \})}
 \end{Highlighting}
@@ -733,7 +733,7 @@ prefecture & year & total\_class\_num\\
 \begin{Highlighting}[]
 \CommentTok{\# Load the saved RDS files}
 \NormalTok{df\_nc\_list }\OtherTok{\textless{}{-}} 
-  \FunctionTok{list.files}\NormalTok{(}\StringTok{"../../事前課題/data/original/"}\NormalTok{,}
+  \FunctionTok{list.files}\NormalTok{(}\StringTok{"../../../../事前課題/data/original/"}\NormalTok{,}
              \AttributeTok{pattern =} \StringTok{"\^{}classroom\_}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d\{4\}}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.rds$"}\NormalTok{,}
              \AttributeTok{full.names =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
   \FunctionTok{set\_names}\NormalTok{(}\SpecialCharTok{\textasciitilde{}} \FunctionTok{str\_remove}\NormalTok{(}\FunctionTok{basename}\NormalTok{(.), }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.rds$"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
@@ -863,7 +863,7 @@ prefecture & year & total\_class\_num\\
 \begin{Highlighting}[]
 \CommentTok{\# Save the cleaned data}
 \NormalTok{df\_nc }\SpecialCharTok{\%\textgreater{}\%}
-  \FunctionTok{saveRDS}\NormalTok{(}\AttributeTok{file =} \StringTok{"../../事前課題/data/cleaned/df\_nc.rds"}\NormalTok{)}
+  \FunctionTok{saveRDS}\NormalTok{(}\AttributeTok{file =} \StringTok{"../../../../事前課題/data/cleaned/df\_nc.rds"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
