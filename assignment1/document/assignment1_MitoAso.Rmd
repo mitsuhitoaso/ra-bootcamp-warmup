@@ -1,0 +1,596 @@
+---
+title: |
+  | RA Bootcamp Warm-up Assignment 1
+#subtitle: |
+#  | Debugging and Improving R Code
+author: "Mitsuhito Aso"
+date: "`r format(Sys.Date(), '%B %e, %Y')`"
+output: 
+  pdf_document:
+    latex_engine: xelatex # <- for Japanese typesetting
+    keep_tex: yes
+    toc: false
+    number_sections: false
+#bibliography: "../Homework 2 - Dynamic Regression/ref.bib" 
+#csl: ../../../../../system/american-political-science-review.csl
+header-includes:
+  - \usepackage{bookmark} # optional; helps TOC/bookmarks
+  - \usepackage{zxjatype} # <- for Japanese typesetting
+  - \usepackage[ipaex]{zxjafont} # <- use IPAexMincho/Gothic
+  - \usepackage{longtable} # <– Allow tables to flow over page boundaries
+  - \usepackage{float} # <- for [H] placement
+  - \usepackage[normalem]{ulem} # <- load ulem “normally” so \emph stays italics
+  - \usepackage{soul} # <- package `soul` for strikethrough text
+  - \usepackage{framed}
+  - \usepackage{dcolumn}
+  - \newcolumntype{.}{D{.}{.}{-1}}
+  - \newcolumntype{d}[1]{D{.}{.}{#1}}
+  - \usepackage{latexsym,amssymb,hyperref,bm,amsmath,graphicx,enumitem,tikz,color,cancel,booktabs}
+  - \usepackage{alltt}
+  - \usepackage{setspace}
+  - \newcommand{\solutions}{1} # set to 1 to produce solutions
+  - \newcommand{\textred}[1]{\textcolor{red}{#1}}
+  - \renewcommand\r{\right}
+  - \renewcommand\l{\left}
+  - \newcommand\dist{\buildrel\rm d\over\sim}
+  - \newcommand\ind{\stackrel{\rm indep.}{\sim}}
+  - \newcommand\ud{\mathrm{d}}
+  - \newcommand\iid{\stackrel{\rm i.i.d.}{\sim}}
+  - \newcommand\logit{{\rm logit}}
+  - \newcommand\cA{\mathcal{A}}
+  - \newcommand\E{\mathbb{E}}
+  - \newcommand\V{\mathbb{V}}
+  - \newcommand\cJ{\mathcal{J}}
+  - \newcommand\cN{\mathcal{N}}
+  - \newcommand\bone{\mathbf{1}}
+  - \newcommand\var{{\rm Var}}
+  - \newcommand\cov{{\rm Cov}}
+  - \newcommand\tomega{\tilde\omega}
+  - \def\independenT#1#2{\mathrel{\rlap{$#1#2$}\mkern2mu{#1#2}}}
+  - \newcommand{\indep}{\mbox{$\perp\!\!\!\perp$}}
+  - \newcommand{\dep}{\mbox{$\perp\!\!\!\not\perp$}}
+  - \newcommand{\sumiN}{\sum_{i=1}^N}
+  - \newcommand{\sumin}{\sum_{i=1}^n}
+editor_options: 
+  markdown: 
+    wrap: 72
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+options(xtable.comment = FALSE)
+```
+
+## Preprocess
+
+```{r Preprocess}
+# Load necessary libraries
+library(tidyverse) 
+library(readxl)
+library(texreg)
+library(xtable)
+library(kableExtra)
+```
+
+
+# 本課題で使用するデータ
+
+1. 学校基本調査
+
+　「学校基本調査」は文部科学省が統計法に基づいて毎年行う調査で、「学校に関する基本的事項を調査し，学校教育行政上の基礎資料を得る」ことを目的としています。  
+　調査対象は幼稚園、幼保連携型認定こども園、小学校、中学校、義務教育学校、高等学校、中等教育学校、特別支援学校、大学（短期大学を含む）、高等専門学校、専修学校及び各種学校です。直接又は都道府県若しくは市町村を通じて、対象となる機関すべてに調査票を配布し（全数調査）、主に学校数、在学者数、教職員数、学校施設、学校経費、卒業後の進路状況などについて調査しています。
+
+2. 児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査（旧調査名：児童生徒の問題行動等生徒指導上の諸問題に関する調査）
+
+　「児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査」は文部科学省が統計法に基づいて毎年行う調査で、「生徒指導上の諸課題の現状を把握することにより、今後の施策の推進に資する」ことを目的としています。  
+　調査対象は調査事項によって異なりますが、今回取り扱う中学校の不登校に関しては国公私立小学校、中学校、義務教育学校、中等教育学校（前期課程）、都道府県教育委員会、市区町村教育委員会を対象としています。こちらも全数調査を行っており、調査対象機関に郵送・オンラインで調査票を配布し、長期欠席者の状況や不登校児童生徒の在籍学校数、不登校児童生徒への指導結果状況などについて調査しています。
+
+
+# 課題1
+
+　近年、小中学生の不登校者数が増加しています。2024年時点で合計30万人以上の小中学生が不登校状態にあり、中学生では約15人に1人が不登校です。そこで、この課題では中学校における不登校のデータを整理し、現状を把握することを目指します。  
+　配布したデータには2種類のデータが含まれています。1つ目は2013年から2022年の都道府県別公立中学校生徒数です。これは1つのファイルにまとまっています。2つ目は同じ期間の都道府県別公立中学校での不登校者数です。これは年ごとに10個のファイルに分かれています。これらのデータを用いて以下の設問に解答してください。
+
+
+## 設問 
+
+1. 下準備 
+
+* 作業フォルダの中に`data`, `code`, `document`の3つのフォルダを作成 
+
+* dataフォルダの下にraw, original, cleanedの3つのフォルダを作成^[`raw`は元データをそのまま保存するためのフォルダです。クリーニングのミスを追跡できなくなるため、この中のデータには直接変更は加えません。`original`は元データの中身は変えないまま、変数名と形式を変えたデータを保存するフォルダです。`cleaned`は分析用に整形したデータを保存するフォルダです。]
+
+* 配布データをすべて`data/raw`フォルダに保存 
+
+* フォルダ構造 
+
+  * working directory（任意の名前） 
+  
+    * data 
+    
+      * raw 
+      
+      * original
+      
+      * cleaned
+      
+    * code 
+    
+    * document
+    
+    
+2. データの読み込み 
+
+* `code`フォルダ内に`save_absence_original.R`というRスクリプトを作成、このファイル内で作業
+
+* 生徒数・不登校生徒数フォルダ内のすべてのExcelファイルを読み込みデータフレーム（df）にしまう、不登校生徒数のデータは10年分をlistにまとめる
+
+* 変数名を適切な英語に変換し、変数ラベルをつける
+
+* 各データを`data/original`内にrds形式で適切な名前を付けて保存
+
+　**Hint**
+
+* `list.files`と`map`を組み合わせると一括でデータを読み込めます
+
+
+```{r}
+# Read all Excel files in the raw data folder
+# Read 生徒数 (number of students) data
+df_ns <- read_xlsx("../../事前課題/data/raw/生徒数/生徒数.xlsx")
+
+# Read 不登校生徒数 (school refusal) data as a list
+df_sr_list <- 
+  list.files("../../事前課題/data/raw/不登校生徒数",
+             pattern = "\\.xlsx$",
+             full.names = TRUE) %>%
+  set_names(~ str_remove(basename(.), "\\.xlsx$")) %>%  # assign names
+  map(read_xlsx)
+
+# Rename columns in the number of student data
+df_ns <- df_ns %>% 
+  rename(
+    pref = 都道府県,
+    year = 年度,
+    n = 生徒数
+  )
+
+# Rename columns in the school refusal data
+df_sr_list <- df_sr_list %>%
+  map( ~ .x %>% 
+         rename(
+           pref = 都道府県,
+           n_sr = 不登校生徒数
+           )
+  )
+
+# Rename the list elements not to include Japanese
+df_sr_list <- df_sr_list %>%
+  set_names(~ str_c("df_sr_", str_extract(., "^\\d{4}")))
+```
+```{r, eval = FALSE}
+# Save the data frames
+# Save 生徒数 (number of students) data
+df_ns %>%
+  saveRDS(file = "../../事前課題/data/original/df_ns.rds")
+
+# Save 不登校生徒数 (school refusal) data
+df_sr_list %>%
+  imap(~ {
+    # build filename using the list element name
+    file_name <- file.path("../../事前課題/data/original", paste0(.y, ".rds"))
+    saveRDS(.x, file_name)
+  })
+```
+
+
+3. クリーニング
+
+* codeフォルダ内に新たに`clean_absence.R`というRスクリプトを作成、このファイル内で作業
+
+* `save_absence_original.R`で保存したデータを読み込む
+
+* blankの列を削除
+
+* データの型を適切に変換
+
+* list内の各dfにyearという変数を追加し、1つのdfにまとめてパネルデータ化
+
+* 生徒数データを左、不登校者数データを右でデータを接続
+
+* 年度別・都道府県別に不登校者数の割合を計算し、新たな列として追加
+
+* データを`data/cleaned`内にrds形式で適切な名前を付けて保存
+
+　**Hint**
+
+* bind_rows(`.id = `)を使うと`year`を追加できます
+
+```{r, eval = FALSE}
+# Load the saved RDS files
+df_ns <- readRDS("../../事前課題/data/original/df_ns.rds")
+df_sr_list <- 
+  list.files("../../事前課題/data/original/",
+             pattern = "^df_sr_\\d{4}\\.rds$",
+             full.names = TRUE) %>%
+  set_names(~ str_remove(basename(.), "\\.rds$")) %>%
+  map(readRDS)
+```
+```{r}
+# Convert class of variables in each data
+# Number of students data
+df_ns <- df_ns %>% 
+  mutate(year = as.integer(year)) # convert 年度 to integer
+
+# School refusal data
+df_sr_list <- df_sr_list %>%
+  # apply a function to each data frame in the list
+  imap( ~ { # create a function with two arguments (.x and .y) 
+    # second argument (.y)
+    year_val <- str_extract(.y, "\\d{4}")  # extract year from name
+    # first argument (.x)
+    .x %>%
+      # convert class of columns
+      mutate(
+        n_sr = as.numeric(n_sr),
+        year = as.integer(year_val),
+        blank = NULL # remove blank column
+        )
+  }) # close function and `imap()`
+
+# Combine the data frames in the list into one data frame
+df_sr <- df_sr_list %>% 
+  bind_rows()
+
+# Merge the number of students data with the school refusal data
+df <- df_ns %>% 
+  left_join(df_sr, join_by(pref, year)) %>% 
+  # Calculate the school refusal rate
+  mutate(sr_rate = n_sr / n)
+```
+```{r, eval = FALSE}
+# Save the data frame
+df %>%
+  saveRDS(file = "../../事前課題/data/cleaned/df.rds")
+```
+
+
+
+4.集計と可視化^[この資料の最後に解答例があるのでご参照ください。]
+
+* `document`フォルダ内に新たに`analyze.Rmd`というRマークダウンを作成、このファイル内で作業
+
+* `clean_data.R`で保存したデータを読み込む
+
+* 合計不登校者数の推移、表と棒グラフ（図1）
+
+* 不登校割合の推移、折れ線グラフ、各年の上に小数第2位で四捨五入した数値を記入（図2）
+
+* 合計不登校者数と不登校割合を重ねたグラフ、合計は棒グラフで左軸、推移は折れ線グラフで右軸（図3）
+
+* 2022年度のデータに絞って不登校割合のヒストグラム、平均値に破線を引く（図4）
+
+* 2022年度の不登校率が高い順に都道府県を並べて縦棒グラフ、皆さんが実際に行ったことがある都道府県から一番楽しかった場所を1つ選んでピンクに、それ以外をグレーで配色（図5）
+
+* （任意）RmdファイルをKnitし、htmlファイルに出力する
+
+　**Hint**
+
+* 2軸のグラフを作成する場合、`sec.axis`を使ったうえで上手に値を調整しましょう
+
+* 都道府県の並び替えには`fct_reorder`、配色の変更には`scale_fill_manual`を使います
+
+```{r, eval = FALSE}
+# Load the cleaned data
+df <- readRDS("../../事前課題/data/cleaned/df.rds")
+```
+```{r, fig.cap = "合計不登校者数の推移"}
+# Plot total number of school refusal students over the years
+df %>% 
+  ggplot(aes(x = as.factor(year), y = n_sr)) +
+  geom_bar(stat = "identity", fill = "steelblue") +
+  labs(title = "Total Number of School Refusal Students Over the Years",
+       x = "Year",
+       y = "Number of School Refusal Students") +
+  theme_minimal()
+```
+```{r, fig.cap = "不登校割合の推移"}
+# Plot school refusal rate over the years
+df %>% 
+  # summarise the data
+  summarise(
+    sr_rate = sum(n_sr, na.rm = TRUE) / sum(n, na.rm = TRUE),
+    .by = year
+  ) %>%
+  # plot line graph
+  ggplot(aes(x = year, y = sr_rate)) +
+  geom_line(color = "blue") +
+  geom_point() +
+  scale_x_continuous(breaks = unique(df$year)) +
+  geom_text(aes(label = round(sr_rate, 2)), vjust = -0.5) +
+  labs(title = "School Refusal Rate Over the Years",
+       x = "Year",
+       y = "School Refusal Rate") +
+  theme_minimal()
+```
+```{r, fig.cap = "合計不登校者数と不登校割合の重ねたグラフ"}
+# Plot total number of school refusal students and school refusal rate
+df %>% 
+  # summarise the data
+  group_by(year) %>% 
+  summarise(
+    n_sr = sum(n_sr, na.rm = TRUE),
+    sr_rate = sum(n_sr, na.rm = TRUE) / sum(n, na.rm = TRUE)
+  ) %>%
+  ggplot(aes(x = year)) +
+  geom_bar(aes(y = n_sr), stat = "identity", fill = "steelblue", alpha = 0.6) +
+  geom_line(aes(y = sr_rate * max(n_sr) * 10), color = "red", size = 1) +
+  scale_x_continuous(breaks = unique(df$year)) +
+  scale_y_continuous(
+    sec.axis = sec_axis( ~ . / max(df$n_sr) / 10, name = "School Refusal Rate")
+  ) +
+  labs(title = "Total Number of School Refusal Students and School Refusal Rate",
+       x = "Year",
+       y = "Number of School Refusal Students") +
+  theme_minimal()
+```
+```{r, fig.cap = "2022年度の不登校割合のヒストグラム"}
+# Plot histogram of school refusal rate for 2022
+df %>% 
+  filter(year == 2022) %>%
+  ggplot(aes(x = sr_rate)) +
+  geom_histogram(fill = "lightblue", color = "black") +
+  geom_vline(aes(xintercept = mean(sr_rate, na.rm = TRUE)), linetype = "dashed", color = "red") +
+  labs(title = "Histogram of School Refusal Rate for 2022",
+       x = "School Refusal Rate",
+       y = "Frequency") +
+  theme_minimal()
+```
+```{r, fig.cap = "2022年度の不登校率が高い順に都道府県を並べた縦棒グラフ"}
+# Plot bar graph of school refusal rate by prefecture for 2022
+df %>% 
+  filter(year == 2022) %>%
+  arrange(desc(sr_rate)) %>%
+  mutate(pref = fct_reorder(pref, sr_rate)) %>%
+  ggplot(aes(x = pref, y = sr_rate, fill = ifelse(pref == "北海道", "pink", "gray"))) +
+  geom_bar(stat = "identity") +
+  scale_fill_manual(values = c("pink" = "pink", "gray" = "gray")) +
+  labs(title = "School Refusal Rate by Prefecture for 2022",
+       x = "Prefecture",
+       y = "School Refusal Rate") +
+  theme_minimal() +
+  theme(legend.position = "none") +
+  coord_flip()
+```
+
+
+5. 結果の解釈（任意）
+
+　以上の分析から、不登校生徒数・割合が増加していることが確認できました。では、この背景にはどのような理由があるのでしょうか？皆さんのご意見をRmdファイルに追記してください。なおこの設問は任意であり、明確な正解もありません。
+
+\medskip
+　
+As potential reasons for the increase in school refusal students, you might consider factors such as:
+
+- Societal changes and expectations
+
+- Increased mental health issues
+
+- Changes in family dynamics and support systems
+
+- Social media and online bullying
+
+
+# 課題2
+
+　この課題ではもう少し複雑なデータのクリーニングに取り組んでいただきます。課題1と同じく学校基本調査から、都道府県別の学級数別学校数（北海道には1学級の学校が11校、2学級の学校が20校…という形）のデータを用意しました。このデータを以下の手順で配布データと同じ形に整形してください。
+
+## 設問
+
+1. データの読み込み
+
+* codeフォルダ内に`save_class_original.R`というRスクリプトを作成、このファイル内で作業
+
+* すべてのExcelファイルを読み込みdfにしまう、10年分をlistにまとめる
+
+* 変数名を適切な英語に変換し、変数ラベルをつける
+
+* 各データを`data/original`内にrds形式で適切な名前を付けて保存
+
+```{r, results = 'asis'}
+# Check the distributed data
+readRDS("../../事前課題/data/raw/学級数/課題2_完成版データ.rds") %>%
+  slice(1:10) %>%
+  kbl(caption = "Sample data for cleaning",
+      booktabs = TRUE,
+      digits = 3) %>%
+  kable_styling(latex_options = c("striped", "hold_position"))
+```
+```{r}
+# Read all Excel files in the raw data folder
+# Read 学級数 (number of classrooms) data as a list
+df_nc_list <- 
+  list.files("../../事前課題/data/raw/学級数",
+             pattern = "\\.xlsx$",
+             full.names = TRUE) %>%
+  set_names(~ str_remove(basename(.), "\\.xlsx$")) %>%  # assign names
+  map(read_xlsx)
+
+# Rename columns in the school refusal data
+df_nc_list <- df_nc_list %>%
+  map( ~ .x %>%
+         rename(
+           pref = ...1,
+           nc = ...2
+           )
+  )
+```
+```{r, eval = FALSE}
+# Save the data frames
+df_nc_list %>%
+  imap(~ {
+    # build filename using the list element name
+    file_name <- file.path("../../事前課題/data/original", paste0(.y, ".rds"))
+    saveRDS(.x, file_name)
+  })
+```
+
+
+2. クリーニング
+
+* codeフォルダ内に新たに`clean_class.R`というRスクリプトを作成、このファイル内で作業
+
+* `save_class_original.R`で保存したデータを読み込む
+
+* 各データの1行目1列目に年度の情報が入っています。これを西暦に変換してlist内のdfの名前にする
+
+* 各dfの1行目から「学級」という文字を取り除き、1行目を変数名にした後1行目を削除
+
+* 「計」の列を削除する
+
+* 都道府県に上から順に1～47の番号を振り、list内のdfを1つにまとめたうえで都道府県番号と年度順に並び替え
+
+* データをlong型に変形する
+
+* 学級数$\times$学校数という列を追加、この際学級数に幅がある場合は（階級の最小値＋最大値）$\div2$を学級数とする
+
+* 年・都道府県ごとに学級数$\times$学校数を合計し、年・都道府県ごとの合計学級数を計算
+
+* データを`data/cleaned`内にrds形式で適切な名前を付けて保存
+
+```{r, eval = FALSE}
+# Load the saved RDS files
+df_nc_list <- 
+  list.files("../../事前課題/data/original/",
+             pattern = "^classroom_\\d{4}\\.rds$",
+             full.names = TRUE) %>%
+  set_names(~ str_remove(basename(.), "\\.rds$")) %>%
+  map(readRDS)
+```
+```{r}
+# --- 0) helper: Japanese era -> Gregorian year --------------------------------
+era_to_year <- function(x) {
+  # x like "平成25年度……", "令和4年度", etc.
+  if (str_detect(x, "令和\\d+")) {
+    as.integer(str_extract(x, "(?<=令和)\\d+")) + 2018   # Reiwa 1 = 2019
+  } else if (str_detect(x, "平成\\d+")) {
+    as.integer(str_extract(x, "(?<=平成)\\d+")) + 1988   # Heisei 1 = 1989
+  } else {
+    NA_integer_
+  }
+}
+
+# --- 1) get the year from cell [1,1] in each df, convert to seireki -----------
+years <- map_int(df_nc_list, ~ era_to_year(.x[[1, 1]]))
+
+# rename list elements to classroom_YYYY
+df_nc_list <- set_names(df_nc_list, paste0("classroom_", years))
+
+# --- 2) clean each df ----------------------------------------------------------
+clean_one <- function(dat) {
+  # (a) use first row as header, after removing "学級"
+  header <- dat %>% slice(1) %>% as.character()
+  header <- header %>% str_replace_all("学級", "") %>% 
+    str_squish() %>%                    # collapse multiple spaces
+    str_replace_all(" ", "") %>%        # remove any remaining spaces
+    str_replace_all("～", "-") %>%      # replace Japanese tilde with ASCII hyphen
+    str_replace_all("以上", "plus") %>% # replace "以上" with "plus"
+    if_else(str_detect(., "^[0-9]"), 
+            paste0("class_", .), .)     # prefix numeric-like names with "class_"
+
+  # ensure 1st col is named "pref"
+  header[1] <- "pref"
+  names(dat) <- header
+
+  # drop the header row
+  dat <- dat %>% slice(-1)
+
+  # (b) remove the 「計」 column if present
+  dat <- dat %>% select(-計)
+
+  # (c) coerce numeric-like columns (leave 'pref' as character)
+  dat <- dat %>%
+    mutate(across(-pref, ~ suppressWarnings(readr::parse_number(as.character(.x)))))
+
+  dat
+}
+
+df_nc_list_clean <- map(df_nc_list, clean_one)
+
+# --- 3) add prefecture code (1..47 in order), add year, and bind --------------
+df_nc_stacked <-
+  imap_dfr(df_nc_list_clean, ~ {
+    year_val <- as.integer(str_extract(.y, "\\d{4}$"))
+    .x %>%
+      mutate(
+        pref_code = row_number(),  # 1..47 top to bottom
+        year = year_val
+      )
+  })
+
+# --- 4) order by prefecture code and year -------------------------------------
+df_nc_stacked <- df_nc_stacked %>% 
+  arrange(pref_code, year) %>% 
+  relocate(pref_code, pref, year)
+
+# --- 5) convert to long format -------------------------------------------------
+# keep pref / pref_code / year; pivot all numeric-named columns (e.g., "0","1",...,"20")
+df_nc_long <- df_nc_stacked %>%
+  pivot_longer(
+    cols = starts_with("class_"),
+    names_to = "class_size",
+    values_to = "n_class",
+    values_drop_na = TRUE
+  ) %>%
+  # Parse class_size like: class_0, class_43-48, class_61plus
+  mutate(
+    size_raw = str_remove(class_size, "^class_"),
+    is_plus  = str_detect(size_raw, "plus$"),
+    lower    = parse_number(size_raw),
+    upper    = case_when(
+      is_plus ~ Inf,                                        # "61plus" -> Inf
+      str_detect(size_raw, "-") ~ 
+        as.integer(str_extract(size_raw, "(?<=-)[0-9]+")),  # "43-48" -> 48
+      TRUE ~ lower                                          # "0" -> 0
+      )
+  )
+
+# --- 6) calculate class size and clean up temporary columns -------------------
+df_nc_long <- df_nc_long %>%
+  # Add a new column for class size (average of lower and upper bounds)
+  mutate(class_size = ifelse(size_raw == "61plus", 61, (lower + upper) / 2)) %>%
+  # Remove the temporary columns
+  select(-size_raw, -is_plus, -lower, -upper)
+
+# --- 7) calculate total number of classes per prefecture and year -------------
+df_nc_long <- df_nc_long %>%
+  group_by(pref_code, pref, year) %>%
+  mutate(
+    n_school = sum(n_class, na.rm = TRUE),   # total schools per prefecture/year
+    n_class_x_school = class_size * n_class  # class size × count of schools at that size
+  ) %>%
+  ungroup()
+
+# --- 8) final summarization ---------------------------------------------------
+# calculate total number of classes per prefecture and year
+df_nc <- df_nc_long %>% 
+  group_by(pref_code, pref, year) %>%
+  summarise(
+    total_class_num = sum(n_class_x_school, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  # arrange by prefecture code and year
+  arrange(pref_code, year)
+```
+```{r, eval = FALSE}
+# Save the cleaned data
+df_nc %>%
+  saveRDS(file = "../../事前課題/data/cleaned/df_nc.rds")
+```
+
+
+# 最後に 
+
+　事前課題Iはこれで終わりです。お疲れさまでした。課題を提出する際、この課題の難易度やかかった時間、その他感想を添えていただけるとありがたいです。よろしくお願いいたします。
+
+<!-- # Reference {.unnumbered} -->

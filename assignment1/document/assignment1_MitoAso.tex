@@ -1,0 +1,874 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\usepackage{zxjatype}
+\usepackage[ipaex]{zxjafont}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usepackage{soul}
+\usepackage{framed}
+\usepackage{dcolumn}
+\newcolumntype{.}{D{.}{.}{-1}}
+\newcolumntype{d}[1]{D{.}{.}{#1}}
+\usepackage{latexsym,amssymb,hyperref,bm,amsmath,graphicx,enumitem,tikz,color,cancel,booktabs}
+\usepackage{alltt}
+\usepackage{setspace}
+\newcommand{\solutions}{1}
+\newcommand{\textred}[1]{\textcolor{red}{#1}}
+\renewcommand\r{\right}
+\renewcommand\l{\left}
+\newcommand\dist{\buildrel\rm d\over\sim}
+\newcommand\ind{\stackrel{\rm indep.}{\sim}}
+\newcommand\ud{\mathrm{d}}
+\newcommand\iid{\stackrel{\rm i.i.d.}{\sim}}
+\newcommand\logit{{\rm logit}}
+\newcommand\cA{\mathcal{A}}
+\newcommand\E{\mathbb{E}}
+\newcommand\V{\mathbb{V}}
+\newcommand\cJ{\mathcal{J}}
+\newcommand\cN{\mathcal{N}}
+\newcommand\bone{\mathbf{1}}
+\newcommand\var{{\rm Var}}
+\newcommand\cov{{\rm Cov}}
+\newcommand\tomega{\tilde\omega}
+\def\independenT#1#2{\mathrel{\rlap{$#1#2$}\mkern2mu{#1#2}}}
+\newcommand{\indep}{\mbox{$\perp\!\!\!\perp$}}
+\newcommand{\dep}{\mbox{$\perp\!\!\!\not\perp$}}
+\newcommand{\sumiN}{\sum_{i=1}^N}
+\newcommand{\sumin}{\sum_{i=1}^n}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabu}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdfauthor={Mitsuhito Aso},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{RA Bootcamp Warm-up Assignment 1}
+\author{Mitsuhito Aso}
+\date{August 18, 2025}
+
+\begin{document}
+\maketitle
+
+\subsection{Preprocess}\label{preprocess}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load necessary libraries}
+\FunctionTok{library}\NormalTok{(tidyverse) }
+\FunctionTok{library}\NormalTok{(readxl)}
+\FunctionTok{library}\NormalTok{(texreg)}
+\FunctionTok{library}\NormalTok{(xtable)}
+\FunctionTok{library}\NormalTok{(kableExtra)}
+\end{Highlighting}
+\end{Shaded}
+
+\section{本課題で使用するデータ}\label{ux672cux8ab2ux984cux3067ux4f7fux7528ux3059ux308bux30c7ux30fcux30bf}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  学校基本調査
+\end{enumerate}
+
+　「学校基本調査」は文部科学省が統計法に基づいて毎年行う調査で、「学校に関する基本的事項を調査し，学校教育行政上の基礎資料を得る」ことを目的としています。\\
+　調査対象は幼稚園、幼保連携型認定こども園、小学校、中学校、義務教育学校、高等学校、中等教育学校、特別支援学校、大学（短期大学を含む）、高等専門学校、専修学校及び各種学校です。直接又は都道府県若しくは市町村を通じて、対象となる機関すべてに調査票を配布し（全数調査）、主に学校数、在学者数、教職員数、学校施設、学校経費、卒業後の進路状況などについて調査しています。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査（旧調査名：児童生徒の問題行動等生徒指導上の諸問題に関する調査）
+\end{enumerate}
+
+　「児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査」は文部科学省が統計法に基づいて毎年行う調査で、「生徒指導上の諸課題の現状を把握することにより、今後の施策の推進に資する」ことを目的としています。\\
+　調査対象は調査事項によって異なりますが、今回取り扱う中学校の不登校に関しては国公私立小学校、中学校、義務教育学校、中等教育学校（前期課程）、都道府県教育委員会、市区町村教育委員会を対象としています。こちらも全数調査を行っており、調査対象機関に郵送・オンラインで調査票を配布し、長期欠席者の状況や不登校児童生徒の在籍学校数、不登校児童生徒への指導結果状況などについて調査しています。
+
+\section{課題1}\label{ux8ab2ux984c1}
+
+　近年、小中学生の不登校者数が増加しています。2024年時点で合計30万人以上の小中学生が不登校状態にあり、中学生では約15人に1人が不登校です。そこで、この課題では中学校における不登校のデータを整理し、現状を把握することを目指します。\\
+　配布したデータには2種類のデータが含まれています。1つ目は2013年から2022年の都道府県別公立中学校生徒数です。これは1つのファイルにまとまっています。2つ目は同じ期間の都道府県別公立中学校での不登校者数です。これは年ごとに10個のファイルに分かれています。これらのデータを用いて以下の設問に解答してください。
+
+\subsection{設問}\label{ux8a2dux554f}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  下準備
+\end{enumerate}
+
+\begin{itemize}
+\item
+  作業フォルダの中に\texttt{data}, \texttt{code},
+  \texttt{document}の3つのフォルダを作成
+\item
+  dataフォルダの下にraw, original,
+  cleanedの3つのフォルダを作成\footnote{\texttt{raw}は元データをそのまま保存するためのフォルダです。クリーニングのミスを追跡できなくなるため、この中のデータには直接変更は加えません。\texttt{original}は元データの中身は変えないまま、変数名と形式を変えたデータを保存するフォルダです。\texttt{cleaned}は分析用に整形したデータを保存するフォルダです。}
+\item
+  配布データをすべて\texttt{data/raw}フォルダに保存
+\item
+  フォルダ構造
+
+  \begin{itemize}
+  \item
+    working directory（任意の名前）
+
+    \begin{itemize}
+    \item
+      data
+
+      \begin{itemize}
+      \item
+        raw
+      \item
+        original
+      \item
+        cleaned
+      \end{itemize}
+    \item
+      code
+    \item
+      document
+    \end{itemize}
+  \end{itemize}
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  データの読み込み
+\end{enumerate}
+
+\begin{itemize}
+\item
+  \texttt{code}フォルダ内に\texttt{save\_absence\_original.R}というRスクリプトを作成、このファイル内で作業
+\item
+  生徒数・不登校生徒数フォルダ内のすべてのExcelファイルを読み込みデータフレーム（df）にしまう、不登校生徒数のデータは10年分をlistにまとめる
+\item
+  変数名を適切な英語に変換し、変数ラベルをつける
+\item
+  各データを\texttt{data/original}内にrds形式で適切な名前を付けて保存
+\end{itemize}
+
+　\textbf{Hint}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{list.files}と\texttt{map}を組み合わせると一括でデータを読み込めます
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Read all Excel files in the raw data folder}
+\CommentTok{\# Read 生徒数 (number of students) data}
+\NormalTok{df\_ns }\OtherTok{\textless{}{-}} \FunctionTok{read\_xlsx}\NormalTok{(}\StringTok{"../../事前課題/data/raw/生徒数/生徒数.xlsx"}\NormalTok{)}
+
+\CommentTok{\# Read 不登校生徒数 (school refusal) data as a list}
+\NormalTok{df\_sr\_list }\OtherTok{\textless{}{-}} 
+  \FunctionTok{list.files}\NormalTok{(}\StringTok{"../../事前課題/data/raw/不登校生徒数"}\NormalTok{,}
+             \AttributeTok{pattern =} \StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.xlsx$"}\NormalTok{,}
+             \AttributeTok{full.names =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{set\_names}\NormalTok{(}\SpecialCharTok{\textasciitilde{}} \FunctionTok{str\_remove}\NormalTok{(}\FunctionTok{basename}\NormalTok{(.), }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.xlsx$"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}  \CommentTok{\# assign names}
+  \FunctionTok{map}\NormalTok{(read\_xlsx)}
+
+\CommentTok{\# Rename columns in the number of student data}
+\NormalTok{df\_ns }\OtherTok{\textless{}{-}}\NormalTok{ df\_ns }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{rename}\NormalTok{(}
+    \AttributeTok{pref =}\NormalTok{ 都道府県,}
+    \AttributeTok{year =}\NormalTok{ 年度,}
+    \AttributeTok{n =}\NormalTok{ 生徒数}
+\NormalTok{  )}
+
+\CommentTok{\# Rename columns in the school refusal data}
+\NormalTok{df\_sr\_list }\OtherTok{\textless{}{-}}\NormalTok{ df\_sr\_list }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{map}\NormalTok{( }\SpecialCharTok{\textasciitilde{}}\NormalTok{ .x }\SpecialCharTok{\%\textgreater{}\%} 
+         \FunctionTok{rename}\NormalTok{(}
+           \AttributeTok{pref =}\NormalTok{ 都道府県,}
+           \AttributeTok{n\_sr =}\NormalTok{ 不登校生徒数}
+\NormalTok{           )}
+\NormalTok{  )}
+
+\CommentTok{\# Rename the list elements not to include Japanese}
+\NormalTok{df\_sr\_list }\OtherTok{\textless{}{-}}\NormalTok{ df\_sr\_list }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{set\_names}\NormalTok{(}\SpecialCharTok{\textasciitilde{}} \FunctionTok{str\_c}\NormalTok{(}\StringTok{"df\_sr\_"}\NormalTok{, }\FunctionTok{str\_extract}\NormalTok{(., }\StringTok{"\^{}}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d\{4\}"}\NormalTok{)))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Save the data frames}
+\CommentTok{\# Save 生徒数 (number of students) data}
+\NormalTok{df\_ns }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{saveRDS}\NormalTok{(}\AttributeTok{file =} \StringTok{"../../事前課題/data/original/df\_ns.rds"}\NormalTok{)}
+
+\CommentTok{\# Save 不登校生徒数 (school refusal) data}
+\NormalTok{df\_sr\_list }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{imap}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{ \{}
+    \CommentTok{\# build filename using the list element name}
+\NormalTok{    file\_name }\OtherTok{\textless{}{-}} \FunctionTok{file.path}\NormalTok{(}\StringTok{"../../事前課題/data/original"}\NormalTok{, }\FunctionTok{paste0}\NormalTok{(.y, }\StringTok{".rds"}\NormalTok{))}
+    \FunctionTok{saveRDS}\NormalTok{(.x, file\_name)}
+\NormalTok{  \})}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  クリーニング
+\end{enumerate}
+
+\begin{itemize}
+\item
+  codeフォルダ内に新たに\texttt{clean\_absence.R}というRスクリプトを作成、このファイル内で作業
+\item
+  \texttt{save\_absence\_original.R}で保存したデータを読み込む
+\item
+  blankの列を削除
+\item
+  データの型を適切に変換
+\item
+  list内の各dfにyearという変数を追加し、1つのdfにまとめてパネルデータ化
+\item
+  生徒数データを左、不登校者数データを右でデータを接続
+\item
+  年度別・都道府県別に不登校者数の割合を計算し、新たな列として追加
+\item
+  データを\texttt{data/cleaned}内にrds形式で適切な名前を付けて保存
+\end{itemize}
+
+　\textbf{Hint}
+
+\begin{itemize}
+\tightlist
+\item
+  bind\_rows(\texttt{.id\ =})を使うと\texttt{year}を追加できます
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load the saved RDS files}
+\NormalTok{df\_ns }\OtherTok{\textless{}{-}} \FunctionTok{readRDS}\NormalTok{(}\StringTok{"../../事前課題/data/original/df\_ns.rds"}\NormalTok{)}
+\NormalTok{df\_sr\_list }\OtherTok{\textless{}{-}} 
+  \FunctionTok{list.files}\NormalTok{(}\StringTok{"../../事前課題/data/original/"}\NormalTok{,}
+             \AttributeTok{pattern =} \StringTok{"\^{}df\_sr\_}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d\{4\}}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.rds$"}\NormalTok{,}
+             \AttributeTok{full.names =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{set\_names}\NormalTok{(}\SpecialCharTok{\textasciitilde{}} \FunctionTok{str\_remove}\NormalTok{(}\FunctionTok{basename}\NormalTok{(.), }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.rds$"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{map}\NormalTok{(readRDS)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Convert class of variables in each data}
+\CommentTok{\# Number of students data}
+\NormalTok{df\_ns }\OtherTok{\textless{}{-}}\NormalTok{ df\_ns }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{year =} \FunctionTok{as.integer}\NormalTok{(year)) }\CommentTok{\# convert 年度 to integer}
+
+\CommentTok{\# School refusal data}
+\NormalTok{df\_sr\_list }\OtherTok{\textless{}{-}}\NormalTok{ df\_sr\_list }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# apply a function to each data frame in the list}
+  \FunctionTok{imap}\NormalTok{( }\SpecialCharTok{\textasciitilde{}}\NormalTok{ \{ }\CommentTok{\# create a function with two arguments (.x and .y) }
+    \CommentTok{\# second argument (.y)}
+\NormalTok{    year\_val }\OtherTok{\textless{}{-}} \FunctionTok{str\_extract}\NormalTok{(.y, }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d\{4\}"}\NormalTok{)  }\CommentTok{\# extract year from name}
+    \CommentTok{\# first argument (.x)}
+\NormalTok{    .x }\SpecialCharTok{\%\textgreater{}\%}
+      \CommentTok{\# convert class of columns}
+      \FunctionTok{mutate}\NormalTok{(}
+        \AttributeTok{n\_sr =} \FunctionTok{as.numeric}\NormalTok{(n\_sr),}
+        \AttributeTok{year =} \FunctionTok{as.integer}\NormalTok{(year\_val),}
+        \AttributeTok{blank =} \ConstantTok{NULL} \CommentTok{\# remove blank column}
+\NormalTok{        )}
+\NormalTok{  \}) }\CommentTok{\# close function and \textasciigrave{}imap()\textasciigrave{}}
+
+\CommentTok{\# Combine the data frames in the list into one data frame}
+\NormalTok{df\_sr }\OtherTok{\textless{}{-}}\NormalTok{ df\_sr\_list }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{bind\_rows}\NormalTok{()}
+
+\CommentTok{\# Merge the number of students data with the school refusal data}
+\NormalTok{df }\OtherTok{\textless{}{-}}\NormalTok{ df\_ns }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{left\_join}\NormalTok{(df\_sr, }\FunctionTok{join\_by}\NormalTok{(pref, year)) }\SpecialCharTok{\%\textgreater{}\%} 
+  \CommentTok{\# Calculate the school refusal rate}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{sr\_rate =}\NormalTok{ n\_sr }\SpecialCharTok{/}\NormalTok{ n)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Save the data frame}
+\NormalTok{df }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{saveRDS}\NormalTok{(}\AttributeTok{file =} \StringTok{"../../事前課題/data/cleaned/df.rds"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+4.集計と可視化\footnote{この資料の最後に解答例があるのでご参照ください。}
+
+\begin{itemize}
+\item
+  \texttt{document}フォルダ内に新たに\texttt{analyze.Rmd}というRマークダウンを作成、このファイル内で作業
+\item
+  \texttt{clean\_data.R}で保存したデータを読み込む
+\item
+  合計不登校者数の推移、表と棒グラフ（図1）
+\item
+  不登校割合の推移、折れ線グラフ、各年の上に小数第2位で四捨五入した数値を記入（図2）
+\item
+  合計不登校者数と不登校割合を重ねたグラフ、合計は棒グラフで左軸、推移は折れ線グラフで右軸（図3）
+\item
+  2022年度のデータに絞って不登校割合のヒストグラム、平均値に破線を引く（図4）
+\item
+  2022年度の不登校率が高い順に都道府県を並べて縦棒グラフ、皆さんが実際に行ったことがある都道府県から一番楽しかった場所を1つ選んでピンクに、それ以外をグレーで配色（図5）
+\item
+  （任意）RmdファイルをKnitし、htmlファイルに出力する
+\end{itemize}
+
+　\textbf{Hint}
+
+\begin{itemize}
+\item
+  2軸のグラフを作成する場合、\texttt{sec.axis}を使ったうえで上手に値を調整しましょう
+\item
+  都道府県の並び替えには\texttt{fct\_reorder}、配色の変更には\texttt{scale\_fill\_manual}を使います
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load the cleaned data}
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{readRDS}\NormalTok{(}\StringTok{"../../事前課題/data/cleaned/df.rds"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Plot total number of school refusal students over the years}
+\NormalTok{df }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{as.factor}\NormalTok{(year), }\AttributeTok{y =}\NormalTok{ n\_sr)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{, }\AttributeTok{fill =} \StringTok{"steelblue"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Total Number of School Refusal Students Over the Years"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Year"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Number of School Refusal Students"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{assignment1_MitoAso_files/figure-latex/unnamed-chunk-7-1.pdf}}
+\caption{合計不登校者数の推移}
+\end{figure}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Plot school refusal rate over the years}
+\NormalTok{df }\SpecialCharTok{\%\textgreater{}\%} 
+  \CommentTok{\# summarise the data}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{sr\_rate =} \FunctionTok{sum}\NormalTok{(n\_sr, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(n, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{.by =}\NormalTok{ year}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# plot line graph}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ year, }\AttributeTok{y =}\NormalTok{ sr\_rate)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{color =} \StringTok{"blue"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{breaks =} \FunctionTok{unique}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{year)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_text}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{label =} \FunctionTok{round}\NormalTok{(sr\_rate, }\DecValTok{2}\NormalTok{)), }\AttributeTok{vjust =} \SpecialCharTok{{-}}\FloatTok{0.5}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"School Refusal Rate Over the Years"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Year"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"School Refusal Rate"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{assignment1_MitoAso_files/figure-latex/unnamed-chunk-8-1.pdf}}
+\caption{不登校割合の推移}
+\end{figure}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Plot total number of school refusal students and school refusal rate}
+\NormalTok{df }\SpecialCharTok{\%\textgreater{}\%} 
+  \CommentTok{\# summarise the data}
+  \FunctionTok{group\_by}\NormalTok{(year) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{n\_sr =} \FunctionTok{sum}\NormalTok{(n\_sr, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{sr\_rate =} \FunctionTok{sum}\NormalTok{(n\_sr, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(n, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ year)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ n\_sr), }\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{, }\AttributeTok{fill =} \StringTok{"steelblue"}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.6}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ sr\_rate }\SpecialCharTok{*} \FunctionTok{max}\NormalTok{(n\_sr) }\SpecialCharTok{*} \DecValTok{10}\NormalTok{), }\AttributeTok{color =} \StringTok{"red"}\NormalTok{, }\AttributeTok{size =} \DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{breaks =} \FunctionTok{unique}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{year)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}
+    \AttributeTok{sec.axis =} \FunctionTok{sec\_axis}\NormalTok{( }\SpecialCharTok{\textasciitilde{}}\NormalTok{ . }\SpecialCharTok{/} \FunctionTok{max}\NormalTok{(df}\SpecialCharTok{$}\NormalTok{n\_sr) }\SpecialCharTok{/} \DecValTok{10}\NormalTok{, }\AttributeTok{name =} \StringTok{"School Refusal Rate"}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Total Number of School Refusal Students and School Refusal Rate"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Year"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Number of School Refusal Students"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{assignment1_MitoAso_files/figure-latex/unnamed-chunk-9-1.pdf}}
+\caption{合計不登校者数と不登校割合の重ねたグラフ}
+\end{figure}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Plot histogram of school refusal rate for 2022}
+\NormalTok{df }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{filter}\NormalTok{(year }\SpecialCharTok{==} \DecValTok{2022}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ sr\_rate)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{fill =} \StringTok{"lightblue"}\NormalTok{, }\AttributeTok{color =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_vline}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{xintercept =} \FunctionTok{mean}\NormalTok{(sr\_rate, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)), }\AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{, }\AttributeTok{color =} \StringTok{"red"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Histogram of School Refusal Rate for 2022"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"School Refusal Rate"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Frequency"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{assignment1_MitoAso_files/figure-latex/unnamed-chunk-10-1.pdf}}
+\caption{2022年度の不登校割合のヒストグラム}
+\end{figure}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Plot bar graph of school refusal rate by prefecture for 2022}
+\NormalTok{df }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{filter}\NormalTok{(year }\SpecialCharTok{==} \DecValTok{2022}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(sr\_rate)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{pref =} \FunctionTok{fct\_reorder}\NormalTok{(pref, sr\_rate)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ pref, }\AttributeTok{y =}\NormalTok{ sr\_rate, }\AttributeTok{fill =} \FunctionTok{ifelse}\NormalTok{(pref }\SpecialCharTok{==} \StringTok{"北海道"}\NormalTok{, }\StringTok{"pink"}\NormalTok{, }\StringTok{"gray"}\NormalTok{))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"pink"} \OtherTok{=} \StringTok{"pink"}\NormalTok{, }\StringTok{"gray"} \OtherTok{=} \StringTok{"gray"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"School Refusal Rate by Prefecture for 2022"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Prefecture"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"School Refusal Rate"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{legend.position =} \StringTok{"none"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{coord\_flip}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{assignment1_MitoAso_files/figure-latex/unnamed-chunk-11-1.pdf}}
+\caption{2022年度の不登校率が高い順に都道府県を並べた縦棒グラフ}
+\end{figure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  結果の解釈（任意）
+\end{enumerate}
+
+　以上の分析から、不登校生徒数・割合が増加していることが確認できました。では、この背景にはどのような理由があるのでしょうか？皆さんのご意見をRmdファイルに追記してください。なおこの設問は任意であり、明確な正解もありません。
+
+\medskip
+
+　 As potential reasons for the increase in school refusal students, you
+might consider factors such as:
+
+\begin{itemize}
+\item
+  Societal changes and expectations
+\item
+  Increased mental health issues
+\item
+  Changes in family dynamics and support systems
+\item
+  Social media and online bullying
+\end{itemize}
+
+\section{課題2}\label{ux8ab2ux984c2}
+
+　この課題ではもう少し複雑なデータのクリーニングに取り組んでいただきます。課題1と同じく学校基本調査から、都道府県別の学級数別学校数（北海道には1学級の学校が11校、2学級の学校が20校\ldots という形）のデータを用意しました。このデータを以下の手順で配布データと同じ形に整形してください。
+
+\subsection{設問}\label{ux8a2dux554f-1}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  データの読み込み
+\end{enumerate}
+
+\begin{itemize}
+\item
+  codeフォルダ内に\texttt{save\_class\_original.R}というRスクリプトを作成、このファイル内で作業
+\item
+  すべてのExcelファイルを読み込みdfにしまう、10年分をlistにまとめる
+\item
+  変数名を適切な英語に変換し、変数ラベルをつける
+\item
+  各データを\texttt{data/original}内にrds形式で適切な名前を付けて保存
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Check the distributed data}
+\FunctionTok{readRDS}\NormalTok{(}\StringTok{"../../事前課題/data/raw/学級数/課題2\_完成版データ.rds"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\DecValTok{10}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{kbl}\NormalTok{(}\AttributeTok{caption =} \StringTok{"Sample data for cleaning"}\NormalTok{,}
+      \AttributeTok{booktabs =} \ConstantTok{TRUE}\NormalTok{,}
+      \AttributeTok{digits =} \DecValTok{3}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{kable\_styling}\NormalTok{(}\AttributeTok{latex\_options =} \FunctionTok{c}\NormalTok{(}\StringTok{"striped"}\NormalTok{, }\StringTok{"hold\_position"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{table}[!h]
+
+\caption{\label{tab:unnamed-chunk-12}Sample data for cleaning}
+\centering
+\begin{tabular}[t]{lrr}
+\toprule
+prefecture & year & total\_class\_num\\
+\midrule
+\cellcolor{gray!6}{北海道} & \cellcolor{gray!6}{2013} & \cellcolor{gray!6}{5599.5}\\
+北海道 & 2014 & 5559.5\\
+\cellcolor{gray!6}{北海道} & \cellcolor{gray!6}{2015} & \cellcolor{gray!6}{5610.5}\\
+北海道 & 2016 & 5550.5\\
+\cellcolor{gray!6}{北海道} & \cellcolor{gray!6}{2017} & \cellcolor{gray!6}{5446.0}\\
+\addlinespace
+北海道 & 2018 & 5315.5\\
+\cellcolor{gray!6}{北海道} & \cellcolor{gray!6}{2019} & \cellcolor{gray!6}{5308.5}\\
+北海道 & 2020 & 5296.5\\
+\cellcolor{gray!6}{北海道} & \cellcolor{gray!6}{2021} & \cellcolor{gray!6}{5317.5}\\
+北海道 & 2022 & 5251.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Read all Excel files in the raw data folder}
+\CommentTok{\# Read 学級数 (number of classrooms) data as a list}
+\NormalTok{df\_nc\_list }\OtherTok{\textless{}{-}} 
+  \FunctionTok{list.files}\NormalTok{(}\StringTok{"../../事前課題/data/raw/学級数"}\NormalTok{,}
+             \AttributeTok{pattern =} \StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.xlsx$"}\NormalTok{,}
+             \AttributeTok{full.names =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{set\_names}\NormalTok{(}\SpecialCharTok{\textasciitilde{}} \FunctionTok{str\_remove}\NormalTok{(}\FunctionTok{basename}\NormalTok{(.), }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.xlsx$"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}  \CommentTok{\# assign names}
+  \FunctionTok{map}\NormalTok{(read\_xlsx)}
+
+\CommentTok{\# Rename columns in the school refusal data}
+\NormalTok{df\_nc\_list }\OtherTok{\textless{}{-}}\NormalTok{ df\_nc\_list }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{map}\NormalTok{( }\SpecialCharTok{\textasciitilde{}}\NormalTok{ .x }\SpecialCharTok{\%\textgreater{}\%}
+         \FunctionTok{rename}\NormalTok{(}
+           \AttributeTok{pref =}\NormalTok{ ...}\DecValTok{1}\NormalTok{,}
+           \AttributeTok{nc =}\NormalTok{ ...}\DecValTok{2}
+\NormalTok{           )}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Save the data frames}
+\NormalTok{df\_nc\_list }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{imap}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{ \{}
+    \CommentTok{\# build filename using the list element name}
+\NormalTok{    file\_name }\OtherTok{\textless{}{-}} \FunctionTok{file.path}\NormalTok{(}\StringTok{"../../事前課題/data/original"}\NormalTok{, }\FunctionTok{paste0}\NormalTok{(.y, }\StringTok{".rds"}\NormalTok{))}
+    \FunctionTok{saveRDS}\NormalTok{(.x, file\_name)}
+\NormalTok{  \})}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  クリーニング
+\end{enumerate}
+
+\begin{itemize}
+\item
+  codeフォルダ内に新たに\texttt{clean\_class.R}というRスクリプトを作成、このファイル内で作業
+\item
+  \texttt{save\_class\_original.R}で保存したデータを読み込む
+\item
+  各データの1行目1列目に年度の情報が入っています。これを西暦に変換してlist内のdfの名前にする
+\item
+  各dfの1行目から「学級」という文字を取り除き、1行目を変数名にした後1行目を削除
+\item
+  「計」の列を削除する
+\item
+  都道府県に上から順に1～47の番号を振り、list内のdfを1つにまとめたうえで都道府県番号と年度順に並び替え
+\item
+  データをlong型に変形する
+\item
+  学級数\(\times\)学校数という列を追加、この際学級数に幅がある場合は（階級の最小値＋最大値）\(\div2\)を学級数とする
+\item
+  年・都道府県ごとに学級数\(\times\)学校数を合計し、年・都道府県ごとの合計学級数を計算
+\item
+  データを\texttt{data/cleaned}内にrds形式で適切な名前を付けて保存
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load the saved RDS files}
+\NormalTok{df\_nc\_list }\OtherTok{\textless{}{-}} 
+  \FunctionTok{list.files}\NormalTok{(}\StringTok{"../../事前課題/data/original/"}\NormalTok{,}
+             \AttributeTok{pattern =} \StringTok{"\^{}classroom\_}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d\{4\}}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.rds$"}\NormalTok{,}
+             \AttributeTok{full.names =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{set\_names}\NormalTok{(}\SpecialCharTok{\textasciitilde{}} \FunctionTok{str\_remove}\NormalTok{(}\FunctionTok{basename}\NormalTok{(.), }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.rds$"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{map}\NormalTok{(readRDS)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-} 0) helper: Japanese era {-}\textgreater{} Gregorian year {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\NormalTok{era\_to\_year }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x) \{}
+  \CommentTok{\# x like "平成25年度……", "令和4年度", etc.}
+  \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{str\_detect}\NormalTok{(x, }\StringTok{"令和}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d+"}\NormalTok{)) \{}
+    \FunctionTok{as.integer}\NormalTok{(}\FunctionTok{str\_extract}\NormalTok{(x, }\StringTok{"(?\textless{}=令和)}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d+"}\NormalTok{)) }\SpecialCharTok{+} \DecValTok{2018}   \CommentTok{\# Reiwa 1 = 2019}
+\NormalTok{  \} }\ControlFlowTok{else} \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{str\_detect}\NormalTok{(x, }\StringTok{"平成}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d+"}\NormalTok{)) \{}
+    \FunctionTok{as.integer}\NormalTok{(}\FunctionTok{str\_extract}\NormalTok{(x, }\StringTok{"(?\textless{}=平成)}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d+"}\NormalTok{)) }\SpecialCharTok{+} \DecValTok{1988}   \CommentTok{\# Heisei 1 = 1989}
+\NormalTok{  \} }\ControlFlowTok{else}\NormalTok{ \{}
+    \ConstantTok{NA\_integer\_}
+\NormalTok{  \}}
+\NormalTok{\}}
+
+\CommentTok{\# {-}{-}{-} 1) get the year from cell [1,1] in each df, convert to seireki {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\NormalTok{years }\OtherTok{\textless{}{-}} \FunctionTok{map\_int}\NormalTok{(df\_nc\_list, }\SpecialCharTok{\textasciitilde{}} \FunctionTok{era\_to\_year}\NormalTok{(.x[[}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{]]))}
+
+\CommentTok{\# rename list elements to classroom\_YYYY}
+\NormalTok{df\_nc\_list }\OtherTok{\textless{}{-}} \FunctionTok{set\_names}\NormalTok{(df\_nc\_list, }\FunctionTok{paste0}\NormalTok{(}\StringTok{"classroom\_"}\NormalTok{, years))}
+
+\CommentTok{\# {-}{-}{-} 2) clean each df {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\NormalTok{clean\_one }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(dat) \{}
+  \CommentTok{\# (a) use first row as header, after removing "学級"}
+\NormalTok{  header }\OtherTok{\textless{}{-}}\NormalTok{ dat }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{as.character}\NormalTok{()}
+\NormalTok{  header }\OtherTok{\textless{}{-}}\NormalTok{ header }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{str\_replace\_all}\NormalTok{(}\StringTok{"学級"}\NormalTok{, }\StringTok{""}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} 
+    \FunctionTok{str\_squish}\NormalTok{() }\SpecialCharTok{\%\textgreater{}\%}                    \CommentTok{\# collapse multiple spaces}
+    \FunctionTok{str\_replace\_all}\NormalTok{(}\StringTok{" "}\NormalTok{, }\StringTok{""}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}        \CommentTok{\# remove any remaining spaces}
+    \FunctionTok{str\_replace\_all}\NormalTok{(}\StringTok{"～"}\NormalTok{, }\StringTok{"{-}"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}      \CommentTok{\# replace Japanese tilde with ASCII hyphen}
+    \FunctionTok{str\_replace\_all}\NormalTok{(}\StringTok{"以上"}\NormalTok{, }\StringTok{"plus"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} \CommentTok{\# replace "以上" with "plus"}
+    \FunctionTok{if\_else}\NormalTok{(}\FunctionTok{str\_detect}\NormalTok{(., }\StringTok{"\^{}[0{-}9]"}\NormalTok{), }
+            \FunctionTok{paste0}\NormalTok{(}\StringTok{"class\_"}\NormalTok{, .), .)     }\CommentTok{\# prefix numeric{-}like names with "class\_"}
+
+  \CommentTok{\# ensure 1st col is named "pref"}
+\NormalTok{  header[}\DecValTok{1}\NormalTok{] }\OtherTok{\textless{}{-}} \StringTok{"pref"}
+  \FunctionTok{names}\NormalTok{(dat) }\OtherTok{\textless{}{-}}\NormalTok{ header}
+
+  \CommentTok{\# drop the header row}
+\NormalTok{  dat }\OtherTok{\textless{}{-}}\NormalTok{ dat }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{)}
+
+  \CommentTok{\# (b) remove the 「計」 column if present}
+\NormalTok{  dat }\OtherTok{\textless{}{-}}\NormalTok{ dat }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{計)}
+
+  \CommentTok{\# (c) coerce numeric{-}like columns (leave \textquotesingle{}pref\textquotesingle{} as character)}
+\NormalTok{  dat }\OtherTok{\textless{}{-}}\NormalTok{ dat }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{pref, }\SpecialCharTok{\textasciitilde{}} \FunctionTok{suppressWarnings}\NormalTok{(readr}\SpecialCharTok{::}\FunctionTok{parse\_number}\NormalTok{(}\FunctionTok{as.character}\NormalTok{(.x)))))}
+
+\NormalTok{  dat}
+\NormalTok{\}}
+
+\NormalTok{df\_nc\_list\_clean }\OtherTok{\textless{}{-}} \FunctionTok{map}\NormalTok{(df\_nc\_list, clean\_one)}
+
+\CommentTok{\# {-}{-}{-} 3) add prefecture code (1..47 in order), add year, and bind {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\NormalTok{df\_nc\_stacked }\OtherTok{\textless{}{-}}
+  \FunctionTok{imap\_dfr}\NormalTok{(df\_nc\_list\_clean, }\SpecialCharTok{\textasciitilde{}}\NormalTok{ \{}
+\NormalTok{    year\_val }\OtherTok{\textless{}{-}} \FunctionTok{as.integer}\NormalTok{(}\FunctionTok{str\_extract}\NormalTok{(.y, }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d\{4\}$"}\NormalTok{))}
+\NormalTok{    .x }\SpecialCharTok{\%\textgreater{}\%}
+      \FunctionTok{mutate}\NormalTok{(}
+        \AttributeTok{pref\_code =} \FunctionTok{row\_number}\NormalTok{(),  }\CommentTok{\# 1..47 top to bottom}
+        \AttributeTok{year =}\NormalTok{ year\_val}
+\NormalTok{      )}
+\NormalTok{  \})}
+
+\CommentTok{\# {-}{-}{-} 4) order by prefecture code and year {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\NormalTok{df\_nc\_stacked }\OtherTok{\textless{}{-}}\NormalTok{ df\_nc\_stacked }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{arrange}\NormalTok{(pref\_code, year) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{relocate}\NormalTok{(pref\_code, pref, year)}
+
+\CommentTok{\# {-}{-}{-} 5) convert to long format {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\CommentTok{\# keep pref / pref\_code / year; pivot all numeric{-}named columns (e.g., "0","1",...,"20")}
+\NormalTok{df\_nc\_long }\OtherTok{\textless{}{-}}\NormalTok{ df\_nc\_stacked }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{pivot\_longer}\NormalTok{(}
+    \AttributeTok{cols =} \FunctionTok{starts\_with}\NormalTok{(}\StringTok{"class\_"}\NormalTok{),}
+    \AttributeTok{names\_to =} \StringTok{"class\_size"}\NormalTok{,}
+    \AttributeTok{values\_to =} \StringTok{"n\_class"}\NormalTok{,}
+    \AttributeTok{values\_drop\_na =} \ConstantTok{TRUE}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# Parse class\_size like: class\_0, class\_43{-}48, class\_61plus}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{size\_raw =} \FunctionTok{str\_remove}\NormalTok{(class\_size, }\StringTok{"\^{}class\_"}\NormalTok{),}
+    \AttributeTok{is\_plus  =} \FunctionTok{str\_detect}\NormalTok{(size\_raw, }\StringTok{"plus$"}\NormalTok{),}
+    \AttributeTok{lower    =} \FunctionTok{parse\_number}\NormalTok{(size\_raw),}
+    \AttributeTok{upper    =} \FunctionTok{case\_when}\NormalTok{(}
+\NormalTok{      is\_plus }\SpecialCharTok{\textasciitilde{}} \ConstantTok{Inf}\NormalTok{,                                        }\CommentTok{\# "61plus" {-}\textgreater{} Inf}
+      \FunctionTok{str\_detect}\NormalTok{(size\_raw, }\StringTok{"{-}"}\NormalTok{) }\SpecialCharTok{\textasciitilde{}} 
+        \FunctionTok{as.integer}\NormalTok{(}\FunctionTok{str\_extract}\NormalTok{(size\_raw, }\StringTok{"(?\textless{}={-})[0{-}9]+"}\NormalTok{)),  }\CommentTok{\# "43{-}48" {-}\textgreater{} 48}
+      \ConstantTok{TRUE} \SpecialCharTok{\textasciitilde{}}\NormalTok{ lower                                          }\CommentTok{\# "0" {-}\textgreater{} 0}
+\NormalTok{      )}
+\NormalTok{  )}
+
+\CommentTok{\# {-}{-}{-} 6) calculate class size and clean up temporary columns {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\NormalTok{df\_nc\_long }\OtherTok{\textless{}{-}}\NormalTok{ df\_nc\_long }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# Add a new column for class size (average of lower and upper bounds)}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{class\_size =} \FunctionTok{ifelse}\NormalTok{(size\_raw }\SpecialCharTok{==} \StringTok{"61plus"}\NormalTok{, }\DecValTok{61}\NormalTok{, (lower }\SpecialCharTok{+}\NormalTok{ upper) }\SpecialCharTok{/} \DecValTok{2}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# Remove the temporary columns}
+  \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{size\_raw, }\SpecialCharTok{{-}}\NormalTok{is\_plus, }\SpecialCharTok{{-}}\NormalTok{lower, }\SpecialCharTok{{-}}\NormalTok{upper)}
+
+\CommentTok{\# {-}{-}{-} 7) calculate total number of classes per prefecture and year {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\NormalTok{df\_nc\_long }\OtherTok{\textless{}{-}}\NormalTok{ df\_nc\_long }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(pref\_code, pref, year) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{n\_school =} \FunctionTok{sum}\NormalTok{(n\_class, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),   }\CommentTok{\# total schools per prefecture/year}
+    \AttributeTok{n\_class\_x\_school =}\NormalTok{ class\_size }\SpecialCharTok{*}\NormalTok{ n\_class  }\CommentTok{\# class size × count of schools at that size}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ungroup}\NormalTok{()}
+
+\CommentTok{\# {-}{-}{-} 8) final summarization {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\CommentTok{\# calculate total number of classes per prefecture and year}
+\NormalTok{df\_nc }\OtherTok{\textless{}{-}}\NormalTok{ df\_nc\_long }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{group\_by}\NormalTok{(pref\_code, pref, year) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{total\_class\_num =} \FunctionTok{sum}\NormalTok{(n\_class\_x\_school, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{.groups =} \StringTok{"drop"}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \CommentTok{\# arrange by prefecture code and year}
+  \FunctionTok{arrange}\NormalTok{(pref\_code, year)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Save the cleaned data}
+\NormalTok{df\_nc }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{saveRDS}\NormalTok{(}\AttributeTok{file =} \StringTok{"../../事前課題/data/cleaned/df\_nc.rds"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\section{最後に}\label{ux6700ux5f8cux306b}
+
+　事前課題Iはこれで終わりです。お疲れさまでした。課題を提出する際、この課題の難易度やかかった時間、その他感想を添えていただけるとありがたいです。よろしくお願いいたします。
+
+\end{document}

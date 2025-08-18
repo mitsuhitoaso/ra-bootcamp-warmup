@@ -1,0 +1,606 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\usepackage{zxjatype}
+\usepackage[ipaex]{zxjafont}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage[normalem]{ulem}
+\usepackage{soul}
+\usepackage{framed}
+\usepackage{dcolumn}
+\newcolumntype{.}{D{.}{.}{-1}}
+\newcolumntype{d}[1]{D{.}{.}{#1}}
+\usepackage{latexsym,amssymb,hyperref,bm,amsmath,graphicx,enumitem,tikz,color,cancel,booktabs}
+\usepackage{alltt}
+\usepackage{setspace}
+\newcommand{\solutions}{1}
+\newcommand{\textred}[1]{\textcolor{red}{#1}}
+\renewcommand\r{\right}
+\renewcommand\l{\left}
+\newcommand\dist{\buildrel\rm d\over\sim}
+\newcommand\ind{\stackrel{\rm indep.}{\sim}}
+\newcommand\ud{\mathrm{d}}
+\newcommand\iid{\stackrel{\rm i.i.d.}{\sim}}
+\newcommand\logit{{\rm logit}}
+\newcommand\cA{\mathcal{A}}
+\newcommand\E{\mathbb{E}}
+\newcommand\V{\mathbb{V}}
+\newcommand\cJ{\mathcal{J}}
+\newcommand\cN{\mathcal{N}}
+\newcommand\bone{\mathbf{1}}
+\newcommand\var{{\rm Var}}
+\newcommand\cov{{\rm Cov}}
+\newcommand\tomega{\tilde\omega}
+\def\independenT#1#2{\mathrel{\rlap{$#1#2$}\mkern2mu{#1#2}}}
+\newcommand{\indep}{\mbox{$\perp\!\!\!\perp$}}
+\newcommand{\dep}{\mbox{$\perp\!\!\!\not\perp$}}
+\newcommand{\sumiN}{\sum_{i=1}^N}
+\newcommand{\sumin}{\sum_{i=1}^n}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabu}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdfauthor={Mitsuhito Aso},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{RA Bootcamp Warm-up Assignment 2}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Debugging and Improving R Code}
+\author{Mitsuhito Aso}
+\date{August 18, 2025}
+
+\begin{document}
+\maketitle
+
+\subsection{Preprocess}\label{preprocess}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load necessary libraries}
+\FunctionTok{library}\NormalTok{(tidyverse) }
+\FunctionTok{library}\NormalTok{(rlang)}
+\FunctionTok{library}\NormalTok{(texreg)}
+\FunctionTok{library}\NormalTok{(xtable)}
+\FunctionTok{library}\NormalTok{(kableExtra)}
+\end{Highlighting}
+\end{Shaded}
+
+\section{本課題の目的}\label{ux672cux8ab2ux984cux306eux76eeux7684}
+
+この課題は、Rにおけるデータ処理・可視化・モデル構築に関するコードを読み解き、\textbf{バグの発見・修正、関数の再利用化、Non
+Standard
+Evaluationの理解・活用、柔軟な回帰式・関数の構築}といった実践的なスキルを身につけることを目的としています。
+
+\section{指示}\label{ux6307ux793a}
+
+このミニ課題では、6つの小さなRコードの問題を扱います。各問題について：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  コードを注意深く読んでください。
+\item
+  バグや問題点を見つけてください。
+\item
+  コードを修正して、正しく効率的に動作するようにしてください。
+\item
+  （任意）修正内容の簡単な説明も記述してください。
+\end{enumerate}
+
+\section{Problem 1: NA Handling}\label{problem-1-na-handling}
+
+以下のコードは、\texttt{col1}に\texttt{NA}が含まれているかどうかを示すダミー変数を作ろうとしています。出力を確認し、意図通りの動作をするように
+\texttt{mutate()} の部分を修正してください。
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{col1 =} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\ConstantTok{NA}\NormalTok{, }\DecValTok{1}\NormalTok{), }\AttributeTok{size =} \DecValTok{100}\NormalTok{, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{is\_na =} \FunctionTok{if\_else}\NormalTok{(col1 }\SpecialCharTok{==} \ConstantTok{NA}\NormalTok{, }\ConstantTok{TRUE}\NormalTok{, }\ConstantTok{FALSE}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Solution to Problem 1}\label{solution-to-problem-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Set seed}
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{929}\NormalTok{)}
+
+\CommentTok{\# Mutate a new column to correctly identify NA values }
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{tibble}\NormalTok{(}\AttributeTok{col1 =} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\ConstantTok{NA}\NormalTok{, }\DecValTok{1}\NormalTok{), }\AttributeTok{size =} \DecValTok{100}\NormalTok{, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{is\_na =} \FunctionTok{if\_else}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(col1), }\ConstantTok{TRUE}\NormalTok{, }\ConstantTok{FALSE}\NormalTok{))}
+
+\CommentTok{\# Display the first ten rows of the dataset}
+\NormalTok{df }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\DecValTok{10}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{kbl}\NormalTok{(}\AttributeTok{caption =} \StringTok{"Table 1: Sample Data with NA Handling"}\NormalTok{,}
+      \AttributeTok{booktabs =} \ConstantTok{TRUE}\NormalTok{,}
+      \AttributeTok{digits =} \DecValTok{3}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{kable\_styling}\NormalTok{(}\AttributeTok{latex\_options =} \FunctionTok{c}\NormalTok{(}\StringTok{"striped"}\NormalTok{, }\StringTok{"hold\_position"}\NormalTok{))  }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{table}[!h]
+
+\caption{\label{tab:prob1}Table 1: Sample Data with NA Handling}
+\centering
+\begin{tabular}[t]{rl}
+\toprule
+col1 & is\_na\\
+\midrule
+\cellcolor{gray!6}{1} & \cellcolor{gray!6}{\vphantom{7} FALSE}\\
+1 & \vphantom{6} FALSE\\
+\cellcolor{gray!6}{NA} & \cellcolor{gray!6}{\vphantom{1} TRUE}\\
+1 & \vphantom{5} FALSE\\
+\cellcolor{gray!6}{1} & \cellcolor{gray!6}{\vphantom{4} FALSE}\\
+\addlinespace
+1 & \vphantom{3} FALSE\\
+\cellcolor{gray!6}{NA} & \cellcolor{gray!6}{TRUE}\\
+1 & \vphantom{2} FALSE\\
+\cellcolor{gray!6}{1} & \cellcolor{gray!6}{\vphantom{1} FALSE}\\
+1 & FALSE\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Problem 2: Column Selection and Package
+Compatibility}\label{problem-2-column-selection-and-package-compatibility}
+
+次のコードは、CSVファイルを読み込み、「name」を含む列を選択しようとしています。このコードはすべての環境で動作しない可能性があります。このコードをそのまま動かすためには、どのようにすれば良いでしょうか？
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df\_population }\OtherTok{\textless{}{-}}\NormalTok{ readr}\SpecialCharTok{::}\FunctionTok{read\_csv}\NormalTok{(here}\SpecialCharTok{::}\FunctionTok{here}\NormalTok{(}\StringTok{"assignment23\_data"}\NormalTok{, }\StringTok{"raw"}\NormalTok{, }\StringTok{"population\_ps2.csv"}\NormalTok{))}
+
+\NormalTok{list\_vars }\OtherTok{\textless{}{-}}\NormalTok{ dplyr}\SpecialCharTok{::}\FunctionTok{select\_vars}\NormalTok{(}\AttributeTok{vars =} \FunctionTok{names}\NormalTok{(df\_population), }\FunctionTok{contains}\NormalTok{(}\StringTok{"name"}\NormalTok{))}
+
+\NormalTok{df\_population }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(list\_vars)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Solution to Problem 2}\label{solution-to-problem-2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load the data}
+\NormalTok{df\_population }\OtherTok{\textless{}{-}} 
+  \FunctionTok{read\_csv}\NormalTok{(}\StringTok{"../../事前課題/02\_data/assignment23\_data/raw/population\_ps2.csv"}\NormalTok{)}
+
+\CommentTok{\# Pick up variable names that contain "name"}
+\NormalTok{list\_vars }\OtherTok{\textless{}{-}}\NormalTok{ df\_population }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{names}\NormalTok{() }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{str\_subset}\NormalTok{(}\StringTok{"name"}\NormalTok{)}
+
+\CommentTok{\# Display the selected columns}
+\NormalTok{df\_population }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(list\_vars) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\DecValTok{10}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{kbl}\NormalTok{(}\AttributeTok{caption =} \StringTok{"Table 1: Sample Data with NA Handling"}\NormalTok{,}
+      \AttributeTok{booktabs =} \ConstantTok{TRUE}\NormalTok{,}
+      \AttributeTok{digits =} \DecValTok{3}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{kable\_styling}\NormalTok{(}\AttributeTok{latex\_options =} \FunctionTok{c}\NormalTok{(}\StringTok{"striped"}\NormalTok{, }\StringTok{"hold\_position"}\NormalTok{))  }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{table}[!h]
+
+\caption{\label{tab:prob2}Table 1: Sample Data with NA Handling}
+\centering
+\begin{tabular}[t]{ll}
+\toprule
+city\_name & prefecture\_name\\
+\midrule
+\cellcolor{gray!6}{札幌市} & \cellcolor{gray!6}{\vphantom{9} 北海道}\\
+札幌市 & \vphantom{8} 北海道\\
+\cellcolor{gray!6}{札幌市} & \cellcolor{gray!6}{\vphantom{7} 北海道}\\
+札幌市 & \vphantom{6} 北海道\\
+\cellcolor{gray!6}{札幌市} & \cellcolor{gray!6}{\vphantom{5} 北海道}\\
+\addlinespace
+札幌市 & \vphantom{4} 北海道\\
+\cellcolor{gray!6}{札幌市} & \cellcolor{gray!6}{\vphantom{3} 北海道}\\
+札幌市 & \vphantom{2} 北海道\\
+\cellcolor{gray!6}{札幌市} & \cellcolor{gray!6}{\vphantom{1} 北海道}\\
+札幌市 & 北海道\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Problem 3: Log
+Transformation}\label{problem-3-log-transformation}
+
+以下のコードは、人口の変化率を計算し、log-log回帰を実行しています。しかし、以下のコードでは意図した結果が得られない可能性があります。どこに問題があるかを確認し、正しく動作するように修正してください。
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df\_population }\OtherTok{\textless{}{-}}\NormalTok{ readr}\SpecialCharTok{::}\FunctionTok{read\_csv}\NormalTok{(here}\SpecialCharTok{::}\FunctionTok{here}\NormalTok{(}\StringTok{"assignment23\_data"}\NormalTok{, }\StringTok{"raw"}\NormalTok{,}\StringTok{"population\_ps2.csv"}\NormalTok{)) }
+
+\NormalTok{df\_lm }\OtherTok{\textless{}{-}}\NormalTok{ df\_population }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{arrange}\NormalTok{(city\_name, year) }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{change\_rate =}\NormalTok{ (}\FunctionTok{log}\NormalTok{(population) }\SpecialCharTok{{-}}\NormalTok{ dplyr}\SpecialCharTok{::}\FunctionTok{lag}\NormalTok{(}\FunctionTok{log}\NormalTok{(population), }\AttributeTok{n =} \DecValTok{20}\NormalTok{)), }
+    \AttributeTok{.by =}\NormalTok{ city\_id}
+\NormalTok{  ) }\SpecialCharTok{|\textgreater{}} 
+\NormalTok{  dplyr}\SpecialCharTok{::}\FunctionTok{filter}\NormalTok{(year }\SpecialCharTok{==} \DecValTok{2015}\NormalTok{)}
+
+\FunctionTok{lm}\NormalTok{(}\FunctionTok{log}\NormalTok{(change\_rate) }\SpecialCharTok{\textasciitilde{}} \FunctionTok{log}\NormalTok{(population), }\AttributeTok{data =}\NormalTok{ df\_lm)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Solution to Problem 2}\label{solution-to-problem-2-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Calculate the change rate and run the regression}
+\NormalTok{df\_lm }\OtherTok{\textless{}{-}}\NormalTok{ df\_population }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{arrange}\NormalTok{(city\_id, year) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{change =}\NormalTok{ population }\SpecialCharTok{{-}} \FunctionTok{lag}\NormalTok{(population, }\AttributeTok{n =} \DecValTok{1}\NormalTok{), }
+    \AttributeTok{change\_rate =}\NormalTok{  change }\SpecialCharTok{/}\NormalTok{ population,}
+    \AttributeTok{.by =}\NormalTok{ city\_id}
+\NormalTok{  ) }
+
+\CommentTok{\# Run model}
+\FunctionTok{lm}\NormalTok{(change\_rate }\SpecialCharTok{\textasciitilde{}} \FunctionTok{log}\NormalTok{(population), }\AttributeTok{data =}\NormalTok{ df\_lm) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{summary}\NormalTok{() }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{texreg}\NormalTok{(}
+    \AttributeTok{custom.model.names =} \StringTok{"Log{-}Log Regression"}\NormalTok{,}
+    \AttributeTok{custom.coef.names =} \FunctionTok{c}\NormalTok{(}\StringTok{"Intercept"}\NormalTok{, }\StringTok{"log(Population)"}\NormalTok{),}
+    \AttributeTok{stars =} \FunctionTok{c}\NormalTok{(}\FloatTok{0.001}\NormalTok{, }\FloatTok{0.01}\NormalTok{, }\FloatTok{0.05}\NormalTok{),}
+    \AttributeTok{digits =} \DecValTok{3}\NormalTok{,}
+    \AttributeTok{booktabs =} \ConstantTok{TRUE}\NormalTok{,}
+    \AttributeTok{caption =} \StringTok{"Log{-}Log Regression Results"}\NormalTok{,}
+    \AttributeTok{caption.above =} \ConstantTok{TRUE}\NormalTok{,}
+    \AttributeTok{float.pos =} \StringTok{"H"}\NormalTok{,}
+    \AttributeTok{use.packages =} \ConstantTok{FALSE}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{table}[H]
+\caption{Log-Log Regression Results}
+\begin{center}
+\begin{tabular}{l c}
+\toprule
+ & Log-Log Regression \\
+\midrule
+Intercept       & $-0.043^{***}$ \\
+                & $(0.002)$      \\
+log(Population) & $0.004^{***}$  \\
+                & $(0.000)$      \\
+\midrule
+R$^2$           & $0.012$        \\
+Adj. R$^2$      & $0.012$        \\
+Num. obs.       & $43525$        \\
+RMSE            & $0.046$        \\
+\bottomrule
+\multicolumn{2}{l}{\scriptsize{$^{***}p<0.001$; $^{**}p<0.01$; $^{*}p<0.05$}}
+\end{tabular}
+\label{table:coefficients}
+\end{center}
+\end{table}
+
+\section{Problem 4: Reusable ggplot
+Code}\label{problem-4-reusable-ggplot-code}
+
+異なる変数の組み合わせで複数の散布図を作成したいとします。以下のコードは繰り返しが多くなっています。列名を引数として受け取れるような関数を作成し、コードの重複を減らしてください。
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{111}\NormalTok{) }
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{col\_1 =} \FunctionTok{seq}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{10}\NormalTok{),}
+  \AttributeTok{col\_2 =} \FunctionTok{seq}\NormalTok{(}\DecValTok{11}\NormalTok{, }\DecValTok{20}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{rnorm}\NormalTok{(}\AttributeTok{n =} \DecValTok{10}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{),}
+  \AttributeTok{col\_3 =} \FunctionTok{seq}\NormalTok{(}\DecValTok{30}\NormalTok{, }\DecValTok{21}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{rnorm}\NormalTok{(}\AttributeTok{n =} \DecValTok{10}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{),}
+\NormalTok{)}
+
+\NormalTok{plot\_col\_12 }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(df, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ col\_1, }\AttributeTok{y =}\NormalTok{ col\_2)) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+} 
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+
+\NormalTok{plot\_col\_13 }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(df, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ col\_1, }\AttributeTok{y =}\NormalTok{ col\_3)) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+} 
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+
+\NormalTok{plot\_col\_23 }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(df, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ col\_2, }\AttributeTok{y =}\NormalTok{ col\_3)) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+} 
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Solution to Problem 4}\label{solution-to-problem-4}
+
+\section{\texorpdfstring{Problem 5: Dynamic Column Naming in
+\texttt{mutate()}}{Problem 5: Dynamic Column Naming in mutate()}}\label{problem-5-dynamic-column-naming-in-mutate}
+
+以下の関数は、指定された名前で新しい列を作成しようとしていますが、正しく動作しません。ユーザーが与えた``文字'\,'(文字列とは限らない)を列名として使用できるよう、関数を修正してください。
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{a =} \FunctionTok{seq}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{10}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{add\_column }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(df, is\_name) \{}
+\NormalTok{  df }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{|\textgreater{}} 
+    \FunctionTok{mutate}\NormalTok{(}
+      \AttributeTok{is\_name =} \FunctionTok{if\_else}\NormalTok{(a }\SpecialCharTok{\textgreater{}} \DecValTok{5}\NormalTok{, }\ConstantTok{TRUE}\NormalTok{, }\ConstantTok{FALSE}\NormalTok{)}
+\NormalTok{    )}
+  
+  \FunctionTok{return}\NormalTok{(df)}
+\NormalTok{\}}
+
+\FunctionTok{add\_column}\NormalTok{(df, }\StringTok{"higher"}\NormalTok{) }\SpecialCharTok{|\textgreater{}}
+\NormalTok{  dplyr}\SpecialCharTok{::}\FunctionTok{filter}\NormalTok{(higher }\SpecialCharTok{==} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Solution to Problem 5}\label{solution-to-problem-5}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{tibble}\NormalTok{(}\AttributeTok{a =} \DecValTok{1}\SpecialCharTok{:}\DecValTok{10}\NormalTok{)}
+
+\CommentTok{\# 列名は bare（higher）でも文字列（"higher"）でも渡せる}
+\NormalTok{add\_flag }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(df, name) \{}
+\NormalTok{  nm }\OtherTok{\textless{}{-}} \FunctionTok{ensym}\NormalTok{(name)               }\CommentTok{\# bare でも "..." でも OK}
+\NormalTok{  df }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\SpecialCharTok{!!}\AttributeTok{nm :=}\NormalTok{ a }\SpecialCharTok{\textgreater{}} \DecValTok{5}\NormalTok{)         }\CommentTok{\# 動的な列名は := と !! を使う}
+\NormalTok{\}}
+
+\CommentTok{\# 使い方（どちらも同じ結果）}
+\NormalTok{df }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{add\_flag}\NormalTok{(higher)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 10 x 2
+##        a higher
+##    <int> <lgl> 
+##  1     1 FALSE 
+##  2     2 FALSE 
+##  3     3 FALSE 
+##  4     4 FALSE 
+##  5     5 FALSE 
+##  6     6 TRUE  
+##  7     7 TRUE  
+##  8     8 TRUE  
+##  9     9 TRUE  
+## 10    10 TRUE
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{add\_flag}\NormalTok{(}\StringTok{"higher"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 10 x 2
+##        a higher
+##    <int> <lgl> 
+##  1     1 FALSE 
+##  2     2 FALSE 
+##  3     3 FALSE 
+##  4     4 FALSE 
+##  5     5 FALSE 
+##  6     6 TRUE  
+##  7     7 TRUE  
+##  8     8 TRUE  
+##  9     9 TRUE  
+## 10    10 TRUE
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# フィルタ例（== TRUE は不要）}
+\NormalTok{df }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{add\_flag}\NormalTok{(}\StringTok{"higher"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(higher)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 5 x 2
+##       a higher
+##   <int> <lgl> 
+## 1     6 TRUE  
+## 2     7 TRUE  
+## 3     8 TRUE  
+## 4     9 TRUE  
+## 5    10 TRUE
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 非標準名（空白・記号など）も文字列なら可}
+\NormalTok{df }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{add\_flag}\NormalTok{(}\StringTok{"≥5?"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 10 x 2
+##        a `≥5?`
+##    <int> <lgl>
+##  1     1 FALSE
+##  2     2 FALSE
+##  3     3 FALSE
+##  4     4 FALSE
+##  5     5 FALSE
+##  6     6 TRUE 
+##  7     7 TRUE 
+##  8     8 TRUE 
+##  9     9 TRUE 
+## 10    10 TRUE
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{add\_flag}\NormalTok{(}\StringTok{"≥5?"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{≥5?}\StringTok{\textasciigrave{}}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 5 x 2
+##       a `≥5?`
+##   <int> <lgl>
+## 1     6 TRUE 
+## 2     7 TRUE 
+## 3     8 TRUE 
+## 4     9 TRUE 
+## 5    10 TRUE
+\end{verbatim}
+
+\section{Problem 6: Simplifying Model Code with Formula
+Generation}\label{problem-6-simplifying-model-code-with-formula-generation}
+
+複数の線形モデルを作成したいとします。以下の関数は同じようなコードが繰り返されています。より柔軟で簡潔な書き方に修正してください。（新しい変数を追加したい場合も考えてみましょう。）
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{111}\NormalTok{) df }\OtherTok{\textless{}{-}} \FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{y =} \FunctionTok{seq}\NormalTok{(}\DecValTok{101}\NormalTok{, }\DecValTok{200}\NormalTok{),}
+  \AttributeTok{x\_1 =} \FunctionTok{seq}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{100}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{rnorm}\NormalTok{(}\AttributeTok{n =} \DecValTok{100}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{),}
+  \AttributeTok{x\_2 =} \FunctionTok{sample}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{), }\DecValTok{100}\NormalTok{, }\AttributeTok{replace =} \ConstantTok{TRUE}\NormalTok{),}
+  \AttributeTok{x\_3 =} \FunctionTok{seq}\NormalTok{(}\DecValTok{50}\NormalTok{, }\DecValTok{149}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{rnorm}\NormalTok{(}\AttributeTok{n =} \DecValTok{100}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{)}
+\NormalTok{) }
+
+\NormalTok{linear\_models }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{() \{}
+  
+\NormalTok{  model\_1 }\OtherTok{\textless{}{-}} \FunctionTok{lm\_robust}\NormalTok{(y }\SpecialCharTok{\textasciitilde{}}\NormalTok{ x\_1) }
+\NormalTok{  model\_2 }\OtherTok{\textless{}{-}} \FunctionTok{lm\_robust}\NormalTok{(y }\SpecialCharTok{\textasciitilde{}}\NormalTok{ x\_1 }\SpecialCharTok{+}\NormalTok{ x\_2) }
+\NormalTok{  model\_3 }\OtherTok{\textless{}{-}} \FunctionTok{lm\_robust}\NormalTok{(y }\SpecialCharTok{\textasciitilde{}}\NormalTok{ x\_2) }
+\NormalTok{  model\_4 }\OtherTok{\textless{}{-}} \FunctionTok{lm\_robust}\NormalTok{(y }\SpecialCharTok{\textasciitilde{}}\NormalTok{ x\_1 }\SpecialCharTok{+}\NormalTok{ x\_2 }\SpecialCharTok{+}\NormalTok{ x\_3)}
+  
+\NormalTok{  list\_output }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}
+    \AttributeTok{model\_1 =}\NormalTok{ model\_1,}
+    \AttributeTok{model\_2 =}\NormalTok{ model\_2,}
+    \AttributeTok{model\_3 =}\NormalTok{ model\_3,}
+    \AttributeTok{model\_4 =}\NormalTok{ model\_4}
+\NormalTok{  ) }
+  
+  \FunctionTok{return}\NormalTok{(list\_output)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+
+\end{document}
